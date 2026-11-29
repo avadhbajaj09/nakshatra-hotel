@@ -22,7 +22,7 @@ export function RoomProductPage({ room }: { room: Room }) {
   const liveRoom = config?.rooms.find((item) => item.slug === room.slug);
   const mealAddons = configuredMealAddons(config?.meals);
   const configured = configuredRoom(room, config?.rooms);
-  const effectiveRoom = { ...configured, rate: config?.availability.find((item) => item.room_slug === room.slug)?.price_override || liveRoom?.base_price || configured.rate };
+  const effectiveRoom = { ...configured, rate: config?.availability?.find((item) => item.room_slug === room.slug)?.price_override || liveRoom?.base_price || configured.rate };
   const liveMealPlans = mealPlans.map((item) => ({ ...item, addonPerGuest: item.slug === "breakfast" ? mealAddons.breakfast ?? item.addonPerGuest : item.slug === "half-board" ? mealAddons.halfBoard ?? item.addonPerGuest : item.slug === "full-board" ? mealAddons.fullBoard ?? item.addonPerGuest : item.addonPerGuest }));
 
   useEffect(() => {

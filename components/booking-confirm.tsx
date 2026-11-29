@@ -21,7 +21,7 @@ export function BookingConfirm() {
   const mealAddons = configuredMealAddons(config?.meals);
   const liveMealPlans = mealPlans.map((item) => ({ ...item, addonPerGuest: item.slug === "breakfast" ? mealAddons.breakfast ?? item.addonPerGuest : item.slug === "half-board" ? mealAddons.halfBoard ?? item.addonPerGuest : item.slug === "full-board" ? mealAddons.fullBoard ?? item.addonPerGuest : item.addonPerGuest }));
   const plan = liveMealPlans.find((item) => item.slug === params.get("plan")) || liveMealPlans[1];
-  const effectiveRoom = { ...room, name: liveRoom?.name || room.name, rate: config?.availability.find((item) => item.room_slug === room.slug)?.price_override || liveRoom?.base_price || room.rate, maxGuests: liveRoom?.max_guests || room.maxGuests };
+  const effectiveRoom = { ...room, name: liveRoom?.name || room.name, rate: config?.availability?.find((item) => item.room_slug === room.slug)?.price_override || liveRoom?.base_price || room.rate, maxGuests: liveRoom?.max_guests || room.maxGuests };
   const guests = Math.min(effectiveRoom.maxGuests, Math.max(1, Number(params.get("guests")) || 2));
   const nights = useMemo(() => Math.max(1, differenceInCalendarDays(new Date(checkOut), new Date(checkIn))), [checkIn, checkOut]);
   const nightly = effectiveRoom.rate + plan.addonPerGuest * guests;

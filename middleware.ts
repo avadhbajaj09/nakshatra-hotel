@@ -12,6 +12,11 @@ export async function middleware(request: NextRequest) {
 
   // Protect /admin routes except /admin/login
   if (pathname.startsWith("/admin") && pathname !== "/admin/login") {
+    const adminSession = request.cookies.get("nakshatra_admin_session");
+    if (adminSession?.value === "authenticated") {
+      return response;
+    }
+
     const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.SUPABASE_URL;
     const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 

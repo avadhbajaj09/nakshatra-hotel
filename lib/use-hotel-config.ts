@@ -3,21 +3,34 @@
 import { useEffect, useState } from "react";
 import type { Room } from "@/lib/content";
 
-export type PublicRoomConfig = { slug: string; name: string; description: string; base_price: number; total_rooms: number; max_guests: number; active: boolean; featured_image_url: string; gallery_image_urls: string[] };
+export type PublicRoomConfig = {
+  slug: string;
+  name: string;
+  eyebrow?: string;
+  description: string;
+  rate?: number;
+  base_price?: number;
+  total_rooms?: number;
+  max_guests?: number;
+  bed?: string;
+  size?: string;
+  active: boolean;
+  image?: string;
+  featured_image_url?: string;
+  gallery?: string[];
+  gallery_image_urls?: string[];
+};
 export type PublicMealConfig = { slug: string; name: string; price_per_guest: number; description: string; active: boolean };
 export type PublicAvailability = { room_slug: string; available_rooms: number; price_override: number | null };
-type PublicHotelConfig = { rooms: PublicRoomConfig[]; meals: PublicMealConfig[]; availability: PublicAvailability[] };
+type PublicHotelConfig = { rooms: PublicRoomConfig[]; meals?: PublicMealConfig[]; availability?: PublicAvailability[] };
 
 export function useHotelConfig(checkIn?: string, checkOut?: string) {
   const [config, setConfig] = useState<PublicHotelConfig | null>(null);
   useEffect(() => {
     const controller = new AbortController();
-    const search = new URLSearchParams({ mode: "public" });
-    if (checkIn) search.set("in", checkIn);
-    if (checkOut) search.set("out", checkOut);
-    fetch(`/api/hotel?${search}`, { signal: controller.signal, cache: "no-store" })
+    fetch(`/api/admin/cms`, { signal: controller.signal, cache: "no-store" })
       .then((response) => response.ok ? response.json() : Promise.reject(new Error("Hotel configuration unavailable")))
-      .then((result: PublicHotelConfig) => setConfig(result))
+      .then((result: { rooms: PublicRoomConfig[] }) => setConfig({ rooms: result.rooms }))
       .catch((error: unknown) => { if (!(error instanceof DOMException && error.name === "AbortError")) setConfig(null); });
     return () => controller.abort();
   }, [checkIn, checkOut]);
@@ -38,10 +51,13 @@ export function configuredRoom(room: Room, roomConfigs: PublicRoomConfig[] | und
   return {
     ...room,
     name: live.name || room.name,
+    eyebrow: live.eyebrow || room.eyebrow,
     description: live.description || room.description,
-    rate: live.base_price || room.rate,
+    rate: live.rate || live.base_price || room.rate,
     maxGuests: live.max_guests || room.maxGuests,
-    image: live.featured_image_url || room.image,
-    gallery: live.gallery_image_urls?.length ? live.gallery_image_urls : room.gallery,
+    bed: live.bed || room.bed,
+    size: live.size || room.size,
+    image: live.image || live.featured_image_url || room.image,
+    gallery: live.gallery?.length ? live.gallery : live.gallery_image_urls?.length ? live.gallery_image_urls : room.gallery,
   };
 }

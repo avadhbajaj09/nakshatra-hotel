@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import { Inter, Playfair_Display } from "next/font/google";
 import { SiteHeader } from "@/components/site-header";
+import { AnnouncementBanner } from "@/components/announcement-banner";
 import { SiteFooter } from "@/components/site-footer";
 import { GlobalDiscovery } from "@/components/global-discovery";
 import { PageTransition } from "@/components/page-transition";
@@ -282,6 +283,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         />
         <AnalyticsTracker />
         <PageTransition />
+        <AnnouncementBanner />
         <SiteHeader />
         {children}
         <GlobalDiscovery />

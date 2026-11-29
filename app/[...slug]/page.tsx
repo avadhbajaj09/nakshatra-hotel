@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { ArrowRight, BedDouble, CalendarCheck, Camera, Car, Check, ChefHat, Clock3, Coffee, Flower2, Gamepad2, Gem, MapPin, MessageCircle, PartyPopper, Phone, Presentation, ShieldCheck, Sparkles, Star, UtensilsCrossed, Waves, Wifi } from "lucide-react";
 import { amenities, rooms, roomAmenities, mealPlans, address, executiveRoomReference, detailPages, type DetailPage } from "@/lib/content";
 import { LiveRoomGrid } from "@/components/live-room-grid";
@@ -284,9 +284,10 @@ export default async function AnyPage({ params }: Props) {
   const { slug } = await params;
   const key = slug[0];
 
-  // ── Booking flow ────────────────────────────────────────────────────────────
-  if (key === "booking" && (slug[1] === "checkout" || slug[1] === "confirm")) return <BookingConfirm />;
-  if (key === "booking" && (slug[1] === "thank-you" || slug[1] === "success")) return <BookingThankYou />;
+  // ── Booking redirect (purely static site, direct WhatsApp inquiry) ───────
+  if (key === "booking") {
+    redirect("/rooms");
+  }
 
   // ── Room pages ──────────────────────────────────────────────────────────────
   if (key === "rooms" && slug[1]) {
