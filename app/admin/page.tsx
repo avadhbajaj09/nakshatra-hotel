@@ -1281,7 +1281,8 @@ export default function AdminDashboard() {
             {[
               { id: "all", label: `All Photos (${gallery.length})` },
               { id: "rooms", label: `Rooms (${gallery.filter((g) => (g.category || "").toLowerCase().includes("room")).length})` },
-              { id: "resort", label: `Resort & Pools (${gallery.filter((g) => (g.category || "").toLowerCase().includes("resort") || (g.category || "").toLowerCase().includes("pool")).length})` },
+              { id: "pool", label: `Pools (${gallery.filter((g) => (g.category || "").toLowerCase().includes("pool")).length})` },
+              { id: "resort", label: `Resort & Grounds (${gallery.filter((g) => (g.category || "").toLowerCase().includes("resort")).length})` },
               { id: "banquet", label: `Banquets (${gallery.filter((g) => (g.category || "").toLowerCase().includes("banquet")).length})` },
               { id: "dining", label: `Dining (${gallery.filter((g) => (g.category || "").toLowerCase().includes("dining")).length})` },
             ].map((cat) => (
@@ -1306,7 +1307,6 @@ export default function AdminDashboard() {
               .filter((img) => {
                 if (galleryFilter === "all") return true;
                 const cat = (img.category || "").toLowerCase();
-                if (galleryFilter === "resort") return cat.includes("resort") || cat.includes("pool");
                 return cat.includes(galleryFilter);
               })
               .map((img) => (
