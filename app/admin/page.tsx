@@ -24,6 +24,10 @@ import {
   MapPin,
   Clock,
   Layers,
+  Pencil,
+  X,
+  ZoomIn,
+  Image as ImageIcon,
 } from "lucide-react";
 
 interface Room {
@@ -111,6 +115,16 @@ export default function AdminDashboard() {
 
   // Room selected for editing
   const [editingRoom, setEditingRoom] = useState<Room | null>(null);
+
+  // Dish editing state
+  const [editingDish, setEditingDish] = useState<Dish | null>(null);
+
+  // Room photo add input
+  const [newRoomPhoto, setNewRoomPhoto] = useState("");
+
+  // Gallery filter & modal preview
+  const [galleryFilter, setGalleryFilter] = useState("all");
+  const [previewImage, setPreviewImage] = useState<string | null>(null);
 
   // New Dish Modal / State
   const [newDish, setNewDish] = useState<Dish>({
@@ -217,6 +231,7 @@ export default function AdminDashboard() {
       if (res.ok) {
         showToast("Dish saved successfully!");
         setShowAddDish(false);
+        setEditingDish(null);
         setNewDish({ category: "Paneer Specials", name: "", description: "", price: 250, is_veg: true, is_bestseller: false });
         await loadCmsData();
       } else {
@@ -436,9 +451,12 @@ export default function AdminDashboard() {
                   {/* Image & Quick Info */}
                   <div className="relative h-48 w-full rounded-2xl overflow-hidden mb-4 border border-white/10 bg-black/40">
                     <img
-                      src={room.image || "/images/rooms/rooms5.webp"}
+                      src={room.image || "/images/room-classic.jpg"}
                       alt={room.name}
                       className="w-full h-full object-cover"
+                      onError={(e) => {
+                        e.currentTarget.src = "/images/room-classic.jpg";
+                      }}
                     />
                     <div className="absolute top-3 right-3 bg-black/70 backdrop-blur-md px-3 py-1 rounded-full text-[11px] font-bold text-[#e1c781] border border-[#c9a961]/30">
                       ₹{room.rate.toLocaleString("en-IN")} / night
@@ -604,37 +622,127 @@ export default function AdminDashboard() {
                   />
                 </div>
 
-                <div>
-                  <label className="block text-xs font-semibold text-[#e1c781] mb-1">
-                    Featured Image URL (Cloudinary or Direct Link)
-                  </label>
-                  <input
-                    type="url"
-                    value={editingRoom.image}
-                    onChange={(e) => setEditingRoom({ ...editingRoom, image: e.target.value })}
-                    className="w-full bg-black/40 border border-slate-700 focus:border-[#c9a961] rounded-xl px-3.5 py-2.5 text-xs text-white font-mono"
-                  />
+                {/* Featured Main Image with Visual Preview */}
+                <div className="space-y-2 p-4 rounded-2xl bg-black/30 border border-white/10">
+                  <div className="flex items-center justify-between">
+                    <label className="block text-xs font-semibold text-[#e1c781]">
+                      Main Featured Room Photo
+                    </label>
+                    <span className="text-[10px] text-slate-400">Card &amp; Header Display</span>
+                  </div>
+                  <div className="flex gap-4 items-center">
+                    <div className="relative w-28 h-20 rounded-xl overflow-hidden border border-[#c9a961]/40 bg-black/60 shrink-0">
+                      <img
+                        src={editingRoom.image || "/images/room-classic.jpg"}
+                        alt={editingRoom.name}
+                        className="w-full h-full object-cover"
+                        onError={(e) => {
+                          e.currentTarget.src = "/images/room-classic.jpg";
+                        }}
+                      />
+                    </div>
+                    <div className="flex-1 space-y-1.5">
+                      <input
+                        type="text"
+                        value={editingRoom.image}
+                        onChange={(e) => setEditingRoom({ ...editingRoom, image: e.target.value })}
+                        placeholder="/images/room-classic.jpg or URL"
+                        className="w-full bg-black/50 border border-slate-700 focus:border-[#c9a961] rounded-xl px-3 py-2 text-xs text-white font-mono"
+                      />
+                      <div className="flex flex-wrap gap-1.5">
+                        <span className="text-[10px] text-slate-400">Quick set:</span>
+                        {["/images/room-classic.jpg", "/images/room-deluxe.jpg", "/images/room-family.jpg", "/images/room-suite.jpg"].map((pic) => (
+                          <button
+                            key={pic}
+                            type="button"
+                            onClick={() => setEditingRoom({ ...editingRoom, image: pic })}
+                            className="text-[10px] bg-white/5 hover:bg-white/10 text-slate-300 px-2 py-0.5 rounded border border-white/10 cursor-pointer"
+                          >
+                            {pic.split("/").pop()?.replace(".jpg", "")}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
                 </div>
 
-                <div>
-                  <label className="block text-xs font-semibold text-[#e1c781] mb-1">
-                    Gallery Images (Paste image URLs separated by comma or new lines)
-                  </label>
-                  <textarea
-                    rows={3}
-                    value={editingRoom.gallery.join("\n")}
-                    onChange={(e) =>
-                      setEditingRoom({
-                        ...editingRoom,
-                        gallery: e.target.value.split(/[\n,]+/).map((s) => s.trim()).filter(Boolean),
-                      })
-                    }
-                    placeholder="https://res.cloudinary.com/...&#10;https://res.cloudinary.com/..."
-                    className="w-full bg-black/40 border border-slate-700 focus:border-[#c9a961] rounded-xl p-3 text-xs text-white font-mono leading-relaxed"
-                  />
-                  <p className="text-[11px] text-slate-400 mt-1">
-                    {editingRoom.gallery.length} photos in gallery
-                  </p>
+                {/* Visual Room Gallery - View, Add, and Remove */}
+                <div className="space-y-3 p-4 rounded-2xl bg-black/30 border border-white/10">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <label className="block text-xs font-semibold text-[#e1c781]">
+                        Room Photo Gallery
+                      </label>
+                      <p className="text-[11px] text-slate-400">
+                        {editingRoom.gallery.length} photos shown to guests on room page
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Visual Thumbnails Grid with Delete button */}
+                  <div className="grid grid-cols-3 sm:grid-cols-4 gap-3">
+                    {editingRoom.gallery.map((imgUrl, idx) => (
+                      <div
+                        key={idx}
+                        className="relative group rounded-xl overflow-hidden border border-white/15 aspect-video bg-black/60 shadow"
+                      >
+                        <img
+                          src={imgUrl}
+                          alt={`Room photo ${idx + 1}`}
+                          className="w-full h-full object-cover"
+                          onError={(e) => {
+                            e.currentTarget.src = "/images/room-classic.jpg";
+                          }}
+                        />
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const updated = editingRoom.gallery.filter((_, i) => i !== idx);
+                            setEditingRoom({ ...editingRoom, gallery: updated });
+                          }}
+                          className="absolute top-1 right-1 p-1 rounded-full bg-red-600/90 hover:bg-red-600 text-white shadow-md transition cursor-pointer"
+                          title="Remove photo from gallery"
+                        >
+                          <X className="w-3.5 h-3.5" />
+                        </button>
+                        <span className="absolute bottom-1 left-1 bg-black/80 text-[9px] text-slate-300 px-1.5 py-0.5 rounded">
+                          #{idx + 1}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Add Image to Gallery */}
+                  <div className="pt-2 border-t border-white/10 space-y-2">
+                    <span className="text-[11px] font-semibold text-slate-300 block">
+                      + Add Photo to Room Gallery
+                    </span>
+                    <div className="flex gap-2">
+                      <input
+                        type="text"
+                        value={newRoomPhoto}
+                        onChange={(e) => setNewRoomPhoto(e.target.value)}
+                        placeholder="Paste image URL (e.g. /images/rooms/nakshatra56.jpeg)"
+                        className="flex-1 bg-black/50 border border-slate-700 focus:border-[#c9a961] rounded-xl px-3 py-2 text-xs text-white font-mono"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (newRoomPhoto.trim()) {
+                            setEditingRoom({
+                              ...editingRoom,
+                              gallery: [...editingRoom.gallery, newRoomPhoto.trim()],
+                            });
+                            setNewRoomPhoto("");
+                          }
+                        }}
+                        disabled={!newRoomPhoto.trim()}
+                        className="px-4 py-2 rounded-xl bg-[#c9a961] hover:bg-[#d4af37] text-[#092218] font-bold text-xs uppercase tracking-wider shrink-0 disabled:opacity-40 cursor-pointer"
+                      >
+                        Add Photo
+                      </button>
+                    </div>
+                  </div>
                 </div>
 
                 <div className="flex items-center justify-end gap-3 pt-4 border-t border-white/10">
@@ -732,13 +840,22 @@ export default function AdminDashboard() {
                       )}
                     </td>
                     <td className="py-3 px-3 text-right">
-                      <button
-                        onClick={() => dish.id && handleDeleteDish(dish.id)}
-                        className="p-1.5 rounded-lg bg-red-950/40 hover:bg-red-900/60 text-red-300 border border-red-500/30 transition cursor-pointer"
-                        title="Delete Dish"
-                      >
-                        <Trash2 className="w-3.5 h-3.5" />
-                      </button>
+                      <div className="flex items-center justify-end gap-1.5">
+                        <button
+                          onClick={() => setEditingDish({ ...dish })}
+                          className="p-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/30 transition cursor-pointer"
+                          title="Edit Dish"
+                        >
+                          <Pencil className="w-3.5 h-3.5" />
+                        </button>
+                        <button
+                          onClick={() => dish.id && handleDeleteDish(dish.id)}
+                          className="p-1.5 rounded-lg bg-red-950/40 hover:bg-red-900/60 text-red-300 border border-red-500/30 transition cursor-pointer"
+                          title="Delete Dish"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 ))}
@@ -746,7 +863,103 @@ export default function AdminDashboard() {
             </table>
           </div>
 
-          {/* ADD DISH MODAL */}
+          {/* EDIT DISH MODAL */}
+          {editingDish && (
+            <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+              <div className="bg-[#0b2b1f] border border-[#c9a961]/40 rounded-3xl p-6 sm:p-8 max-w-lg w-full space-y-5 shadow-2xl">
+                <div className="flex items-center justify-between border-b border-white/10 pb-3">
+                  <div>
+                    <span className="text-[10px] font-bold uppercase tracking-widest text-[#c9a961]">
+                      Menu Editor
+                    </span>
+                    <h3 className="text-xl font-bold font-serif text-white">Edit Dish: {editingDish.name}</h3>
+                  </div>
+                  <button onClick={() => setEditingDish(null)} className="text-slate-400 hover:text-white cursor-pointer">✕</button>
+                </div>
+
+                <div className="space-y-4">
+                  <div>
+                    <label className="block text-xs font-semibold text-[#e1c781] mb-1">Dish Name</label>
+                    <input
+                      type="text"
+                      value={editingDish.name}
+                      onChange={(e) => setEditingDish({ ...editingDish, name: e.target.value })}
+                      className="w-full bg-black/40 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-white"
+                    />
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-3">
+                    <div>
+                      <label className="block text-xs font-semibold text-[#e1c781] mb-1">Category</label>
+                      <input
+                        type="text"
+                        value={editingDish.category}
+                        onChange={(e) => setEditingDish({ ...editingDish, category: e.target.value })}
+                        className="w-full bg-black/40 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-white"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-semibold text-[#e1c781] mb-1">Price (₹)</label>
+                      <input
+                        type="number"
+                        value={editingDish.price}
+                        onChange={(e) => setEditingDish({ ...editingDish, price: Number(e.target.value) })}
+                        className="w-full bg-black/40 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-white font-bold"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-semibold text-[#e1c781] mb-1">Description &amp; Inclusions</label>
+                    <textarea
+                      rows={2}
+                      value={editingDish.description}
+                      onChange={(e) => setEditingDish({ ...editingDish, description: e.target.value })}
+                      className="w-full bg-black/40 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-white"
+                    />
+                  </div>
+
+                  <div className="flex items-center gap-6 pt-2">
+                    <label className="flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={editingDish.is_veg}
+                        onChange={(e) => setEditingDish({ ...editingDish, is_veg: e.target.checked })}
+                        className="accent-[#c9a961]"
+                      />
+                      <span>Pure Vegetarian</span>
+                    </label>
+
+                    <label className="flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={editingDish.is_bestseller}
+                        onChange={(e) => setEditingDish({ ...editingDish, is_bestseller: e.target.checked })}
+                        className="accent-[#c9a961]"
+                      />
+                      <span>Chef&apos;s Bestseller ★</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-end gap-3 pt-4 border-t border-white/10">
+                  <button
+                    onClick={() => setEditingDish(null)}
+                    className="px-4 py-2 rounded-xl bg-white/5 text-xs text-slate-300 cursor-pointer"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    onClick={() => handleSaveDish(editingDish)}
+                    disabled={!editingDish.name || saving}
+                    className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#c9a961] to-[#b38e4a] text-[#092218] font-bold text-xs uppercase cursor-pointer shadow-lg"
+                  >
+                    {saving ? "Saving…" : "Save Changes"}
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
           {showAddDish && (
             <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
               <div className="bg-[#0b2b1f] border border-[#c9a961]/40 rounded-3xl p-6 sm:p-8 max-w-lg w-full space-y-5 shadow-2xl">
@@ -984,9 +1197,18 @@ export default function AdminDashboard() {
       {/* ========================================================================= */}
       {activeTab === "gallery" && (
         <div className="space-y-6">
-          {/* Add Image Box */}
+          {/* Add Image Box with Live Preview */}
           <div className="bg-[#0b2b1f]/90 border border-[#c9a961]/25 rounded-3xl p-6 shadow-xl space-y-4">
-            <h3 className="font-serif font-bold text-lg text-white">Add Photo to Gallery</h3>
+            <div className="flex items-center justify-between">
+              <div>
+                <h3 className="font-serif font-bold text-lg text-white">Add Photo to Gallery</h3>
+                <p className="text-xs text-slate-400">Photos added here are instantly visible across hotel galleries</p>
+              </div>
+              <span className="text-xs bg-[#c9a961]/20 text-[#c9a961] px-3 py-1 rounded-full font-bold border border-[#c9a961]/30">
+                {gallery.length} Photos in Gallery
+              </span>
+            </div>
+
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
                 <label className="block text-[10px] font-semibold text-[#e1c781] mb-1">Category</label>
@@ -995,11 +1217,10 @@ export default function AdminDashboard() {
                   onChange={(e) => setNewGalleryCategory(e.target.value)}
                   className="w-full bg-black/40 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white"
                 >
-                  <option value="Resort">Resort &amp; Lawns</option>
-                  <option value="Rooms">Rooms &amp; Suites</option>
-                  <option value="Pool">Swimming Pool</option>
-                  <option value="Banquet">Banquet Hall</option>
-                  <option value="Dining">Restaurant &amp; Dining</option>
+                  <option value="resort">Resort &amp; Lawns</option>
+                  <option value="rooms">Rooms &amp; Suites</option>
+                  <option value="banquet">Banquet &amp; Weddings</option>
+                  <option value="dining">Restaurant &amp; Dining</option>
                 </select>
               </div>
 
@@ -1018,8 +1239,8 @@ export default function AdminDashboard() {
                 <label className="block text-[10px] font-semibold text-[#e1c781] mb-1">Image URL</label>
                 <div className="flex gap-2">
                   <input
-                    type="url"
-                    placeholder="https://res.cloudinary.com/..."
+                    type="text"
+                    placeholder="/images/... or https://..."
                     value={newGalleryUrl}
                     onChange={(e) => setNewGalleryUrl(e.target.value)}
                     className="w-full bg-black/40 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white font-mono"
@@ -1027,40 +1248,130 @@ export default function AdminDashboard() {
                   <button
                     onClick={handleAddGallery}
                     disabled={!newGalleryUrl || saving}
-                    className="px-4 py-2 rounded-xl bg-gradient-to-r from-[#c9a961] to-[#b38e4a] text-[#092218] font-bold text-xs shrink-0 cursor-pointer"
+                    className="px-4 py-2 rounded-xl bg-gradient-to-r from-[#c9a961] to-[#b38e4a] text-[#092218] font-bold text-xs shrink-0 cursor-pointer disabled:opacity-40"
                   >
                     Add
                   </button>
                 </div>
               </div>
             </div>
+
+            {/* Live Add Preview */}
+            {newGalleryUrl && (
+              <div className="flex items-center gap-3 pt-2 border-t border-white/10">
+                <div className="w-16 h-12 rounded-lg overflow-hidden border border-[#c9a961]/40 bg-black/50 shrink-0">
+                  <img
+                    src={newGalleryUrl}
+                    alt="Preview"
+                    className="w-full h-full object-cover"
+                    onError={(e) => {
+                      e.currentTarget.src = "/images/main-front-facade.webp";
+                    }}
+                  />
+                </div>
+                <div className="text-xs text-slate-300">
+                  <span className="text-[#c9a961] font-semibold">Live Preview:</span> {newGalleryTitle || "Untitled Photo"} ({newGalleryCategory})
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Category Filter Pills */}
+          <div className="flex flex-wrap items-center gap-2">
+            {[
+              { id: "all", label: `All Photos (${gallery.length})` },
+              { id: "rooms", label: `Rooms (${gallery.filter((g) => (g.category || "").toLowerCase().includes("room")).length})` },
+              { id: "resort", label: `Resort & Pools (${gallery.filter((g) => (g.category || "").toLowerCase().includes("resort") || (g.category || "").toLowerCase().includes("pool")).length})` },
+              { id: "banquet", label: `Banquets (${gallery.filter((g) => (g.category || "").toLowerCase().includes("banquet")).length})` },
+              { id: "dining", label: `Dining (${gallery.filter((g) => (g.category || "").toLowerCase().includes("dining")).length})` },
+            ].map((cat) => (
+              <button
+                key={cat.id}
+                type="button"
+                onClick={() => setGalleryFilter(cat.id)}
+                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer ${
+                  galleryFilter === cat.id
+                    ? "bg-[#c9a961] text-[#092218] shadow-md shadow-[#c9a961]/20"
+                    : "bg-white/5 text-slate-300 hover:bg-white/10 border border-white/10"
+                }`}
+              >
+                {cat.label}
+              </button>
+            ))}
           </div>
 
           {/* Photos Grid */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
-            {gallery.map((img) => (
-              <div
-                key={img.id}
-                className="relative group rounded-2xl overflow-hidden border border-white/10 aspect-video bg-black/40 shadow-md"
-              >
-                <img src={img.url} alt={img.title} className="w-full h-full object-cover" />
-                <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition flex flex-col justify-between p-3">
-                  <span className="text-[10px] bg-[#c9a961] text-[#092218] font-bold px-2 py-0.5 rounded-full w-max">
-                    {img.category}
-                  </span>
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs text-white truncate max-w-[120px]">{img.title}</span>
-                    <button
-                      onClick={() => handleDeleteGallery(img.id)}
-                      className="p-1.5 rounded-lg bg-red-600/80 hover:bg-red-600 text-white cursor-pointer"
-                    >
-                      <Trash2 className="w-3.5 h-3.5" />
-                    </button>
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+            {gallery
+              .filter((img) => {
+                if (galleryFilter === "all") return true;
+                const cat = (img.category || "").toLowerCase();
+                if (galleryFilter === "resort") return cat.includes("resort") || cat.includes("pool");
+                return cat.includes(galleryFilter);
+              })
+              .map((img) => (
+                <div
+                  key={img.id}
+                  className="relative group rounded-2xl overflow-hidden border border-white/10 aspect-video bg-black/40 shadow-md"
+                >
+                  <img
+                    src={img.url}
+                    alt={img.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                    onError={(e) => {
+                      e.currentTarget.src = "/images/main-front-facade.webp";
+                    }}
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition flex flex-col justify-between p-2.5">
+                    <span className="text-[9px] bg-[#c9a961] text-[#092218] font-bold px-2 py-0.5 rounded-full w-max uppercase tracking-wider">
+                      {img.category}
+                    </span>
+                    <div className="flex items-center justify-between gap-1">
+                      <span className="text-xs text-white truncate max-w-[100px] font-medium" title={img.title}>
+                        {img.title}
+                      </span>
+                      <div className="flex items-center gap-1">
+                        <button
+                          type="button"
+                          onClick={() => setPreviewImage(img.url)}
+                          className="p-1 rounded-lg bg-black/60 hover:bg-black/90 text-white cursor-pointer"
+                          title="View Fullscreen"
+                        >
+                          <ZoomIn className="w-3.5 h-3.5" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleDeleteGallery(img.id)}
+                          className="p-1 rounded-lg bg-red-600/90 hover:bg-red-600 text-white cursor-pointer"
+                          title="Delete photo"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              ))}
           </div>
+
+          {/* Full Screen Image Preview Modal */}
+          {previewImage && (
+            <div
+              className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 backdrop-blur-md cursor-pointer"
+              onClick={() => setPreviewImage(null)}
+            >
+              <div className="relative max-w-4xl max-h-[85vh] rounded-2xl overflow-hidden border border-[#c9a961]/40 shadow-2xl bg-black">
+                <img src={previewImage} alt="Enlarged preview" className="w-full h-full object-contain" />
+                <button
+                  type="button"
+                  onClick={() => setPreviewImage(null)}
+                  className="absolute top-3 right-3 p-2 rounded-full bg-black/70 hover:bg-black text-white cursor-pointer"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+            </div>
+          )}
         </div>
       )}
 
