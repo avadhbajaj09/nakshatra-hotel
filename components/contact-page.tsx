@@ -56,7 +56,7 @@ export function ContactPage() {
               target="_blank"
               rel="noreferrer"
             >
-              +91 94797 93778
+              +91 94250 88369
             </a>{" "}
             for bookings and enquiries.
           </p>
@@ -98,7 +98,7 @@ export function ContactPage() {
                   rel="noreferrer"
                   style={{ fontWeight: 500 }}
                 >
-                  +91 94797 93778 (WhatsApp)
+                  +91 94250 88369 (Manager WhatsApp)
                 </a>
               </p>
               <p>
@@ -115,12 +115,11 @@ export function ContactPage() {
           >
             <p className="kicker">BOOK OR ENQUIRE</p>
             <h2 style={{ fontSize: "1.4rem", marginBottom: "1rem" }}>
-              WhatsApp for fastest response
+              Connect directly with Manager
             </h2>
             <p style={{ color: "#555", marginBottom: "1.5rem", lineHeight: 1.7 }}>
               For room bookings, banquet enquiries, rate questions or
-              directions — WhatsApp gets you the fastest response from the
-              hotel team.
+              directions — WhatsApp connects you directly with the hotel manager.
             </p>
             <a
               href={siteConfig.whatsappUrl}
@@ -128,7 +127,7 @@ export function ContactPage() {
               target="_blank"
               rel="noreferrer"
             >
-              WhatsApp +91 94797 93778
+              Chat on WhatsApp (+91 94250 88369)
             </a>
             <p style={{ marginTop: "1rem", fontSize: "0.87rem", color: "#777" }}>
               Or call:{" "}

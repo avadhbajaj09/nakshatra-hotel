@@ -153,7 +153,7 @@ export function AboutPage() {
               <p>
                 <strong>WhatsApp:</strong>{" "}
                 <a href={siteConfig.whatsappUrl} target="_blank" rel="noreferrer">
-                  +91 94797 93778
+                  {siteConfig.whatsapp}
                 </a>
               </p>
               <p>

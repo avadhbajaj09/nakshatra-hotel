@@ -30,7 +30,7 @@ const faqSchema = {
     {
       "@type": "Question",
       "name": "What are the check-in and check-out times at Nakshatra Hotel Khargone?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Standard check-in time is 12:00 PM (noon) and check-out is 10:00 AM. Early check-in and late check-out may be arranged on request subject to availability. Contact the hotel via WhatsApp at +91 9479793778 to confirm." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Standard check-in time is 12:00 PM (noon) and check-out is 10:00 AM. Early check-in and late check-out may be arranged on request subject to availability. Contact the hotel manager via WhatsApp or phone at +91 94250 88369 to confirm." }
     },
     // Food & Restaurant
     {
@@ -104,7 +104,7 @@ const faqSchema = {
     {
       "@type": "Question",
       "name": "How much does a wedding cost at Nakshatra Khargone?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Wedding packages at Nakshatra Hotel & Resort vary based on guest count, menu selections, décor, and dates. For a personalized quote covering hall rental, catering, and room blocks for your guest list, contact the events team directly via WhatsApp at +91 9479793778 or call +91 94250 88369." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Wedding packages at Nakshatra Hotel & Resort vary based on guest count, menu selections, décor, and dates. For a personalized quote covering hall rental, catering, and room blocks for your guest list, contact the manager directly via WhatsApp or call at +91 94250 88369." }
     },
     // Events
     {
@@ -142,12 +142,12 @@ const faqSchema = {
     {
       "@type": "Question",
       "name": "How do I book a room at Nakshatra Hotel Khargone?",
-      "acceptedAnswer": { "@type": "Answer", "text": "You can book a room at Nakshatra Hotel & Resort by WhatsApp at +91 9479793778 (Nakshatra Concierge Bot) or by calling +91 94250 88369. Direct bookings receive the best rates and immediate confirmation from the hotel team." }
+      "acceptedAnswer": { "@type": "Answer", "text": "You can book a room at Nakshatra Hotel & Resort directly with the manager via WhatsApp or call at +91 94250 88369. Direct bookings receive the best rates and immediate confirmation from the hotel team." }
     },
     {
       "@type": "Question",
       "name": "What is the contact number for Nakshatra Hotel Khargone?",
-      "acceptedAnswer": { "@type": "Answer", "text": "The contact number for Nakshatra Hotel & Resort Khargone is +91 94250 88369. You can also reach the hotel via WhatsApp at +91 9479793778 for quick bookings, event inquiries, and directions assistance." }
+      "acceptedAnswer": { "@type": "Answer", "text": "The contact number for Nakshatra Hotel & Resort Khargone is +91 94250 88369. You can also reach the hotel manager directly via WhatsApp at +91 94250 88369 for quick bookings, event inquiries, and directions assistance." }
     },
     {
       "@type": "Question",
@@ -191,7 +191,7 @@ const categories = [
       { q: "Is there a good vegetarian restaurant in Khargone?", a: "Yes. Nakshatra Hotel & Resort offers one of Khargone's most comprehensive vegetarian menus — paneer dishes, dal, sabzis, veg biryani, chaats, and tandoor items — ideal for vegetarian families and travelers." },
       { q: "Is there a veg resort in Khargone?", a: "Nakshatra Hotel & Resort is Khargone's most popular vegetarian-friendly resort, offering extensive veg dining, family rooms, a swimming pool, and a peaceful resort setting on Sanawad Road." },
       { q: "What food is available at Nakshatra Hotel Restaurant?", a: "The restaurant serves North Indian curries, paneer dishes, biryani, Chinese, tandoori items (tikka, kebabs, chap), soups, dal, roti/naan, rice dishes, and desserts. Both vegetarian and non-vegetarian options are available." },
-      { q: "Is breakfast included in the room rate?", a: "Nakshatra offers flexible dining plans: Room Only, Breakfast Included, Breakfast + One Meal, and Full Board. The plan is chosen at booking. Contact via WhatsApp at +91 9479793778 for current pricing." },
+      { q: "Is breakfast included in the room rate?", a: "Nakshatra offers flexible dining plans: Room Only, Breakfast Included, Breakfast + One Meal, and Full Board. The plan is chosen at booking. Contact manager via WhatsApp at +91 94250 88369 for current pricing." },
     ]
   },
   {
@@ -202,7 +202,7 @@ const categories = [
     questions: [
       { q: "What is the best wedding venue in Khargone?", a: "Nakshatra Grand Hall at Nakshatra Hotel & Resort is Khargone's best wedding venue — a ~5,500 sq ft air-conditioned banquet hall with outdoor wedding gardens and 60 on-site rooms for guests." },
       { q: "Is Nakshatra Hotel good for weddings in Khargone?", a: "Nakshatra Hotel & Resort is Khargone's most complete wedding destination: Grand Hall, lush lawns, on-site 60 rooms, catering, décor coordination, and event planning — all in one address." },
-      { q: "How much does a wedding cost at Nakshatra Khargone?", a: "Wedding packages vary based on guest count, menu, décor, and dates. Contact the events team via WhatsApp +91 9479793778 or call +91 94250 88369 for a personalized quote." },
+      { q: "How much does a wedding cost at Nakshatra Khargone?", a: "Wedding packages vary based on guest count, menu, décor, and dates. Contact the manager directly via WhatsApp or call at +91 94250 88369 for a personalized quote." },
       { q: "Can I host a birthday party at Nakshatra Hotel?", a: "Yes. Nakshatra hosts birthday parties, anniversaries, and private gatherings with flexible hall space, custom décor, in-house catering, and the option to accommodate guests overnight in 60 rooms." },
       { q: "Does Nakshatra Hotel have conference facilities?", a: "Yes. Nakshatra offers conference and business meeting facilities with projector, fast WiFi, catering, and on-site accommodation — a complete venue for corporate events and training programs in Khargone." },
     ]
@@ -226,8 +226,8 @@ const categories = [
     label: "Booking & Contact",
     color: "blue",
     questions: [
-      { q: "How do I book a room at Nakshatra Hotel Khargone?", a: "Book via WhatsApp at +91 9479793778 (Concierge Bot) or call +91 94250 88369. Direct bookings receive best rates and immediate confirmation from the hotel team." },
-      { q: "What is the contact number for Nakshatra Hotel Khargone?", a: "+91 94250 88369. WhatsApp available at +91 9479793778 for quick bookings, event inquiries, and directions assistance." },
+      { q: "How do I book a room at Nakshatra Hotel Khargone?", a: "Book directly via WhatsApp or call the manager at +91 94250 88369. Direct bookings receive best rates and immediate confirmation from the manager." },
+      { q: "What is the contact number for Nakshatra Hotel Khargone?", a: "+91 94250 88369. Direct manager WhatsApp & call available at +91 94250 88369 for quick bookings, event inquiries, and directions assistance." },
       { q: "Best resort in Khargone for families?", a: "Nakshatra Hotel & Resort is the best resort for families in Khargone — Family Room accommodation, a swimming pool, in-house dining, secure parking, and peaceful resort setting on Sanawad Road." },
     ]
   },
@@ -261,8 +261,8 @@ export function FaqPage() {
       <div className="faq-contact-bar">
         <div className="faq-contact-inner">
           <span className="faq-contact-label">Don't see your question?</span>
-          <a href="https://wa.me/919479793778?text=Hello%2C%20I%20have%20a%20question%20about%20Nakshatra%20Hotel." target="_blank" rel="noreferrer" className="faq-contact-btn whatsapp-btn">
-            WhatsApp Us Instantly
+          <a href="https://wa.me/919425088369?text=Hello%20Nakshatra%20Hotel%20%26%20Resort%2C%20I%20would%20like%20to%20connect%20with%20the%20manager%20with%20a%20question%20about%20the%20hotel." target="_blank" rel="noreferrer" className="faq-contact-btn whatsapp-btn">
+            Connect with Manager on WhatsApp
           </a>
           <a href="tel:+919425088369" className="faq-contact-btn phone-btn">
             Call +91 94250 88369
@@ -312,8 +312,8 @@ export function FaqPage() {
               <p>Khargone's finest hotel, restaurant, wedding venue, and resort — all under one roof on Sanawad Road.</p>
             </div>
             <div className="faq-cta-actions">
-              <a href="https://wa.me/919479793778?text=Hello%2C%20I%20would%20like%20to%20book%20a%20room%20at%20Nakshatra%20Hotel." target="_blank" rel="noreferrer" className="gold-button">
-                Book via WhatsApp
+              <a href="https://wa.me/919425088369?text=Hello%20Nakshatra%20Hotel%20%26%20Resort%2C%20I%20would%20like%20to%20connect%20with%20the%20manager%20to%20book%20a%20room." target="_blank" rel="noreferrer" className="gold-button">
+                Book with Manager on WhatsApp
               </a>
               <a href="/directions" className="faq-outline-btn">
                 <MapPin size={15}/> Get Directions

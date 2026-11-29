@@ -131,7 +131,7 @@ Sanawad Road, Jaitapur, Near D-Mart
 Khargone, Madhya Pradesh 451001
 India
 Phone: +91 94250 88369
-WhatsApp: +91 94797 93778
+WhatsApp: +91 94250 88369
 Website: https://www.nakshatrahotel.in
 ```
 

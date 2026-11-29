@@ -29,9 +29,9 @@ export const siteConfig = {
   },
 
   phone: "+91-94250-88369",
-  whatsapp: "+919479793778",
+  whatsapp: "+91-94250-88369",
   whatsappUrl:
-    "https://wa.me/919479793778?text=Hello%2C+I%27d+like+to+enquire+about+Nakshatra+Hotel+%26+Resort",
+    "https://wa.me/919425088369?text=Hello%20Nakshatra%20Hotel%20%26%20Resort%2C%20I%20would%20like%20to%20connect%20with%20the%20manager%20regarding%20a%20booking%20and%20stay.",
   email: "TODO: confirm with client",
 
   checkinTime: "12:00",

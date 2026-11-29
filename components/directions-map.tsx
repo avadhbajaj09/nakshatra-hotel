@@ -248,8 +248,8 @@ export function DirectionsMap() {
               <p className="kicker">BY ROAD</p>
               <h3>Easy to reach</h3>
               <p>Near D-Mart, Sanawad Road<br/>~50 km from Maheshwar Fort<br/>~75 km from Omkareshwar<br/>~95 km from Indore Airport (NH3)</p>
-              <a href="https://wa.me/919479793778?text=Hello%20Nakshatra%2C%20I%20need%20help%20with%20directions%20to%20the%20hotel." target="_blank" rel="noreferrer">
-                Ask on WhatsApp →
+              <a href="https://wa.me/919425088369?text=Hello%20Nakshatra%20Hotel%2C%20I%20would%20like%20to%20connect%20with%20the%20manager%20for%20help%20with%20directions." target="_blank" rel="noreferrer">
+                Ask Manager on WhatsApp →
               </a>
             </div>
             <div className="dir-info-card">
@@ -263,9 +263,9 @@ export function DirectionsMap() {
               <span className="dir-info-icon"><MessageCircle size={24}/></span>
               <p className="kicker">ASSISTANCE</p>
               <h3>Need arrival help?</h3>
-              <p>WhatsApp our concierge for live location sharing, pickup coordination, or parking directions.</p>
-              <a href="https://wa.me/919479793778?text=Hello%20Nakshatra%20Hotel%2C%20I%20am%20on%20my%20way%20and%20need%20assistance." target="_blank" rel="noreferrer">
-                WhatsApp Concierge →
+              <p>WhatsApp our manager for live location sharing, pickup coordination, or parking directions.</p>
+              <a href="https://wa.me/919425088369?text=Hello%20Nakshatra%20Hotel%2C%20I%20am%20on%20my%20way%20and%20need%20assistance%20from%20the%20manager." target="_blank" rel="noreferrer">
+                WhatsApp Manager →
               </a>
             </div>
           </div>

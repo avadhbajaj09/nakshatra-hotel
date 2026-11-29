@@ -29,7 +29,7 @@ export function AnnouncementBanner() {
         {data.announcement}
       </span>
       <a
-        href="https://wa.me/919479793778"
+        href="https://wa.me/919425088369?text=Hello%20Nakshatra%20Hotel%20%26%20Resort%2C%20I%20would%20like%20to%20connect%20with%20the%20manager%20regarding%20the%20special%20offer."
         target="_blank"
         rel="noreferrer"
         className="inline-flex items-center gap-1 font-bold text-[#c9a961] hover:text-[#e1c781] underline ml-1 cursor-pointer"

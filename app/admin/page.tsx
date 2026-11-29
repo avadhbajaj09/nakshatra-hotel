@@ -103,7 +103,7 @@ export default function AdminDashboard() {
   const [banquets, setBanquets] = useState<Banquet[]>([]);
   const [settings, setSettings] = useState<HotelSettings>({
     phone: "+91-94250-88369",
-    whatsapp: "919479793778",
+    whatsapp: "919425088369",
     email: "nakshtraweddings@gmail.com",
     checkin_time: "12:00 PM",
     checkout_time: "10:00 AM",

@@ -94,8 +94,8 @@ export function MaintenancePage() {
             <a href="tel:+919425088369" className="gold-button">
               <Phone size={18} /> Call Us Now
             </a>
-            <a href="https://wa.me/919479793778" target="_blank" rel="noreferrer" className="whatsapp-button">
-              <MessageCircle size={18} /> WhatsApp Inquiry
+            <a href="https://wa.me/919425088369?text=Hello%20Nakshatra%20Hotel%20%26%20Resort%2C%20I%20would%20like%20to%20connect%20with%20the%20manager." target="_blank" rel="noreferrer" className="whatsapp-button">
+              <MessageCircle size={18} /> Chat with Manager
             </a>
           </div>
 

@@ -267,8 +267,8 @@ export function GuidesPage({ guide }: { guide: GuideKey }) {
           <p className="kicker">{data.hero.eyebrow}</p>
           <h1>{data.hero.h1}<br/><em>{data.hero.h1em}</em></h1>
           <div className="guide-hero-ctas">
-            <a href="https://wa.me/919479793778?text=Hello%2C%20I%20would%20like%20to%20book%20a%20room%20at%20Nakshatra%20Hotel%20Khargone." target="_blank" rel="noreferrer" className="gold-button">
-              Book via WhatsApp
+            <a href="https://wa.me/919425088369?text=Hello%20Nakshatra%20Hotel%20%26%20Resort%2C%20I%20would%20like%20to%20connect%20with%20the%20manager%20to%20book%20a%20room%20in%20Khargone." target="_blank" rel="noreferrer" className="gold-button">
+              Book with Manager on WhatsApp
             </a>
             <a href="/directions" className="guide-hero-link">
               <Navigation size={15}/> Get Directions
@@ -375,8 +375,8 @@ export function GuidesPage({ guide }: { guide: GuideKey }) {
               <p>60 rooms, restaurant, pool, and Khargone's largest parking — on Sanawad Road, Near D-Mart, Khargone MP 451001.</p>
             </div>
             <div className="guide-cta-actions">
-              <a href="https://wa.me/919479793778?text=Hello%2C%20I%20would%20like%20to%20book%20a%20room%20at%20Nakshatra%20Hotel." target="_blank" rel="noreferrer" className="gold-button">
-                Book via WhatsApp
+              <a href="https://wa.me/919425088369?text=Hello%20Nakshatra%20Hotel%20%26%20Resort%2C%20I%20would%20like%20to%20connect%20with%20the%20manager%20to%20book%20a%20room." target="_blank" rel="noreferrer" className="gold-button">
+                Book with Manager on WhatsApp
               </a>
               <a href="tel:+919425088369" className="guide-outline-btn">
                 Call +91 94250 88369

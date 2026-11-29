@@ -111,8 +111,8 @@ export function FoodSeoPage() {
             Nakshatra Hotel &amp; Resort's multi-cuisine restaurant on Sanawad Road, Near D-Mart, Khargone — open to hotel guests and walk-in diners daily.
           </p>
           <div className="food-hero-actions">
-            <a href="https://wa.me/919479793778?text=Hello%2C%20I%20would%20like%20to%20reserve%20a%20table%20at%20Nakshatra%20Restaurant%20Khargone." target="_blank" rel="noreferrer" className="gold-button">
-              Reserve a Table
+            <a href="https://wa.me/919425088369?text=Hello%20Nakshatra%20Hotel%20%26%20Resort%2C%20I%20would%20like%20to%20connect%20with%20the%20manager%20to%20reserve%20a%20table%20at%20the%20restaurant." target="_blank" rel="noreferrer" className="gold-button">
+              Reserve with Manager
             </a>
             <a href="/directions" className="food-hero-dir-btn">
               <MapPin size={15}/> Get Directions
@@ -250,8 +250,8 @@ export function FoodSeoPage() {
               <p>Open daily for lunch &amp; dinner. Walk-in diners welcome. Free parking. Near D-Mart, Sanawad Road, Khargone.</p>
             </div>
             <div className="guide-cta-actions">
-              <a href="https://wa.me/919479793778?text=Hello%2C%20I%20would%20like%20to%20visit%20Nakshatra%20restaurant%20in%20Khargone." target="_blank" rel="noreferrer" className="gold-button">
-                WhatsApp to Reserve
+              <a href="https://wa.me/919425088369?text=Hello%20Nakshatra%20Hotel%20%26%20Resort%2C%20I%20would%20like%20to%20connect%20with%20the%20manager%20to%20reserve%20dining." target="_blank" rel="noreferrer" className="gold-button">
+                WhatsApp Manager to Reserve
               </a>
               <a href="tel:+919425088369" className="guide-outline-btn">
                 <Phone size={15}/> Call +91 94250 88369

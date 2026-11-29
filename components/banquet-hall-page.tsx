@@ -26,7 +26,7 @@ const banquetFaqs = [
   },
   {
     q: "How do I book the banquet hall at Nakshatra Hotel Khargone?",
-    a: "To book the banquet hall, WhatsApp +91 94797 93778 or call +91 94250 88369. Share your preferred date, event type and approximate guest count to receive availability confirmation.",
+    a: "To book the banquet hall, WhatsApp or call the manager directly at +91 94250 88369. Share your preferred date, event type and approximate guest count to receive availability confirmation.",
   },
   {
     q: "Does Nakshatra Hotel have parking for wedding guests?",

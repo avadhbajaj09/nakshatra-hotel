@@ -152,7 +152,7 @@ const structuredData = {
         },
         {
           "@type": "ContactPoint",
-          telephone: "+91-94797-93778",
+          telephone: "+91-94250-88369",
           contactType: "reservations",
           areaServed: "IN",
           availableLanguage: ["English", "Hindi"],
@@ -244,7 +244,7 @@ const structuredData = {
           name: "How can I book a room or venue at Hotel Nakshatra & Resort Khargone?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "You can book directly via WhatsApp at +91 94797 93778 or call management at +91 94250 88369 for direct booking confirmation and best available rates.",
+            text: "You can book directly via WhatsApp or phone call with the manager at +91 94250 88369 for direct booking confirmation and best available rates.",
           },
         },
       ],

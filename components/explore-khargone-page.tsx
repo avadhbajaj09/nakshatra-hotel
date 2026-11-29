@@ -92,7 +92,7 @@ const FAQS = [
   },
   {
     q: "How can I book a room or check venue availability for a wedding?",
-    a: "You can book directly by messaging our 24/7 WhatsApp booking desk at +91 94797 93778 or calling management at +91 94250 88369 for instant confirmation, live rates, and custom celebration packages.",
+    a: "You can connect directly with the hotel manager via WhatsApp or phone call at +91 94250 88369 for instant confirmation, live rates, and custom celebration packages.",
   },
   {
     q: "Does the hotel provide parking for weddings and corporate conferences?",
@@ -116,12 +116,12 @@ export function ExploreKhargonePage() {
           </p>
           <div className="explore-hero-actions">
             <a
-              href="https://wa.me/919479793778?text=Hello%20Nakshatra%20Hotel%20%26%20Resort%2C%20I%20would%20like%20to%20inquire%20about%20staying%20and%20exploring%20Khargone."
+              href="https://wa.me/919425088369?text=Hello%20Nakshatra%20Hotel%20%26%20Resort%2C%20I%20would%20like%20to%20connect%20with%20the%20manager%20regarding%20a%20stay%20and%20exploring%20Khargone."
               target="_blank"
               rel="noreferrer"
               className="gold-button"
             >
-              Book Stay on WhatsApp <ArrowRight size={16} />
+              Connect with Manager on WhatsApp <ArrowRight size={16} />
             </a>
             <Link href="/gallery" className="outline-button-light">
               View 3D Photo Gallery ↗
@@ -304,12 +304,12 @@ export function ExploreKhargonePage() {
           </p>
           <div className="explore-cta-buttons">
             <a
-              href="https://wa.me/919479793778?text=Hello%20Nakshatra%20Hotel%20%26%20Resort%2C%20I%20would%20like%20to%20check%20room%20availability%20for%20my%20upcoming%20travel%20dates."
+              href="https://wa.me/919425088369?text=Hello%20Nakshatra%20Hotel%20%26%20Resort%2C%20I%20would%20like%20to%20connect%20with%20the%20manager%20to%20check%20room%20availability."
               target="_blank"
               rel="noreferrer"
               className="gold-button"
             >
-              Inquire on WhatsApp (+91 94797 93778) →
+              Connect with Manager on WhatsApp (+91 94250 88369) →
             </a>
             <a href="tel:+919425088369" className="outline-button-light">
               <Phone size={15} /> Call Management (+91 94250 88369)

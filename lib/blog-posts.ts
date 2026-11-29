@@ -41,7 +41,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         q: "How do I book a banquet hall in Khargone for my wedding?",
-        a: "To book the banquet hall at Nakshatra Hotel & Resort, Khargone, WhatsApp +91 94797 93778 or call +91 94250 88369. Share your preferred date, guest count, and event type to receive availability and package details.",
+        a: "To book the banquet hall at Nakshatra Hotel & Resort, Khargone, WhatsApp or call the manager directly at +91 94250 88369. Share your preferred date, guest count, and event type to receive availability and package details.",
       },
       {
         q: "Is there accommodation available at the wedding venue in Khargone?",
@@ -89,7 +89,7 @@ export const blogPosts: BlogPost[] = [
 
 <h2>Ready to Begin Your Wedding Planning in Khargone?</h2>
 <p>Nakshatra Hotel & Resort — located near D-Mart on Sanawad Road, Khargone — is available for site visits and initial venue consultations. Share your preferred dates, approximate guest count and the functions you are planning, and the hotel team will help you design a venue plan that works for your celebration.</p>
-<p><strong>WhatsApp:</strong> +91 94797 93778 | <strong>Call:</strong> +91 94250 88369</p>
+<p><strong>Manager WhatsApp & Call:</strong> +91 94250 88369</p>
     `.trim(),
   },
 
@@ -155,7 +155,7 @@ export const blogPosts: BlogPost[] = [
 
 <h2>Where to Stay for Exploring Khargone's Surroundings</h2>
 <p>Nakshatra Hotel & Resort — located near D-Mart on Sanawad Road in Jaitapur, Khargone — is a convenient base for day trips to all the above destinations. With 60 AC rooms from ₹2,999/night, an in-house multi-cuisine restaurant, a guest swimming pool and ample parking, it covers everything you need for a comfortable multi-day trip.</p>
-<p>Contact: <strong>WhatsApp</strong> +91 94797 93778 | <strong>Call</strong> +91 94250 88369</p>
+<p>Contact Manager: <strong>WhatsApp & Call:</strong> +91 94250 88369</p>
     `.trim(),
   },
 
@@ -188,7 +188,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         q: "Where can I have a group or family celebration dinner in Khargone?",
-        a: "Nakshatra Hotel & Resort's restaurant can accommodate group and occasion dining. For large family gatherings or celebrations, you can also enquire about the banquet hall or private dining arrangements via WhatsApp +91 94797 93778.",
+        a: "Nakshatra Hotel & Resort's restaurant can accommodate group and occasion dining. For large family gatherings or celebrations, you can also enquire about the banquet hall or private dining arrangements via WhatsApp with the manager at +91 94250 88369.",
       },
     ],
     contentHtml: `
@@ -219,7 +219,7 @@ export const blogPosts: BlogPost[] = [
 
 <h2>How to Reach Nakshatra Restaurant</h2>
 <p>Nakshatra Hotel & Resort is located on Sanawad Road, near D-Mart in Jaitapur, Khargone (PIN: 451001). The restaurant is open for breakfast, lunch and dinner.</p>
-<p>Call or WhatsApp for table reservations or group dining enquiries: <strong>+91 94797 93778</strong> (WhatsApp) | <strong>+91 94250 88369</strong> (Call)</p>
+<p>Call or WhatsApp the manager directly for table reservations or group dining enquiries: <strong>+91 94250 88369</strong></p>
     `.trim(),
   },
 
@@ -282,7 +282,7 @@ export const blogPosts: BlogPost[] = [
 <h2>Where to Stay in Khargone</h2>
 <p>After a 2-hour drive from Indore, you will appreciate arriving at a hotel with ample parking (Nakshatra has the biggest on-site parking in Khargone), a restaurant that can serve a fresh lunch or dinner, and comfortable AC rooms to rest in before your next day of exploration.</p>
 <p><strong>Nakshatra Hotel & Resort</strong> — Sanawad Road, near D-Mart, Jaitapur, Khargone 451001</p>
-<p>Rooms from ₹2,999/night | WhatsApp: +91 94797 93778 | Call: +91 94250 88369</p>
+<p>Rooms from ₹2,999/night | Manager WhatsApp & Call: +91 94250 88369</p>
 <p>The hotel's central Khargone location also makes it an ideal overnight base for day trips to Maheshwar, Omkareshwar and Mandu before heading back to Indore or continuing further into Madhya Pradesh.</p>
     `.trim(),
   },
@@ -300,7 +300,7 @@ export const blogPosts: BlogPost[] = [
     faqs: [
       {
         q: "Where can I host a birthday party in Khargone?",
-        a: "Nakshatra Hotel & Resort in Khargone offers indoor halls, outdoor garden lawns and poolside settings for birthday parties of all sizes. WhatsApp +91 94797 93778 to enquire about availability and party packages.",
+        a: "Nakshatra Hotel & Resort in Khargone offers indoor halls, outdoor garden lawns and poolside settings for birthday parties of all sizes. WhatsApp the manager at +91 94250 88369 to enquire about availability and party packages.",
       },
       {
         q: "Can I host a pool party in Khargone?",
@@ -352,7 +352,7 @@ export const blogPosts: BlogPost[] = [
   <li>Catering needs (lunch, dinner, or snacks-and-cake)</li>
   <li>Number of rooms required (if guests are staying)</li>
 </ul>
-<p><strong>WhatsApp:</strong> <a href="https://wa.me/919479793778">+91 94797 93778</a><br/>
+<p><strong>Manager WhatsApp:</strong> <a href="https://wa.me/919425088369?text=Hello%20Nakshatra%20Hotel%20%26%20Resort%2C%20I%20would%20like%20to%20connect%20with%20the%20manager%20regarding%20a%20party%20celebration.">+91 94250 88369</a><br/>
 <strong>Call:</strong> +91 94250 88369<br/>
 <strong>Address:</strong> Sanawad Road, near D-Mart, Jaitapur, Khargone, Madhya Pradesh 451001</p>
     `.trim(),

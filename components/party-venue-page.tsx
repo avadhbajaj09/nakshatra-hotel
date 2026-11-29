@@ -10,7 +10,7 @@ import { siteConfig } from "@/lib/site-config";
 const partyFaqs = [
   {
     q: "Where can I host a birthday party in Khargone?",
-    a: "Nakshatra Hotel & Resort on Sanawad Road, near D-Mart, Khargone offers indoor halls, outdoor garden lawns and poolside settings for birthday parties of all sizes. WhatsApp +91 94797 93778 to enquire.",
+    a: "Nakshatra Hotel & Resort on Sanawad Road, near D-Mart, Khargone offers indoor halls, outdoor garden lawns and poolside settings for birthday parties of all sizes. WhatsApp the manager at +91 94250 88369 to enquire.",
   },
   {
     q: "Does Nakshatra Hotel offer pool parties in Khargone?",
@@ -26,7 +26,7 @@ const partyFaqs = [
   },
   {
     q: "How do I plan an anniversary party at Nakshatra Hotel Khargone?",
-    a: "WhatsApp +91 94797 93778 with your preferred date, guest count and the type of setup you want (indoor dinner, garden party or pool party). The hotel team will provide availability and a package outline.",
+    a: "WhatsApp the manager at +91 94250 88369 with your preferred date, guest count and the type of setup you want (indoor dinner, garden party or pool party). The hotel team will provide availability and a package outline.",
   },
 ];
 

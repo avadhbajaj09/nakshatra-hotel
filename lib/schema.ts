@@ -58,7 +58,7 @@ export function buildHotelSchema() {
       },
       {
         "@type": "ContactPoint",
-        telephone: `+91-${siteConfig.whatsapp.slice(3, 8)}-${siteConfig.whatsapp.slice(8)}`,
+        telephone: siteConfig.phone,
         contactType: "reservations",
         areaServed: "IN",
         availableLanguage: ["English", "Hindi"],

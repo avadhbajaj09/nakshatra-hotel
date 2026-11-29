@@ -693,12 +693,12 @@ export function HotelChatbot() {
               Enquiry received! Our manager will message you shortly.
             </p>
             <a
-              href={`https://wa.me/918878933778?text=Hello%20Nakshatra%20Hotel%2C%20I%20just%20submitted%20an%20enquiry%20on%20your%20website.`}
+              href={`https://wa.me/919425088369?text=Hello%20Nakshatra%20Hotel%20%26%20Resort%2C%20I%20would%20like%20to%20connect%20with%20the%20manager%20regarding%20my%20website%20enquiry.`}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 text-xs text-emerald-800 underline font-medium hover:text-emerald-950"
             >
-              Need immediate help? Message us directly on WhatsApp &rarr;
+              Need immediate help? Message the manager directly on WhatsApp &rarr;
             </a>
           </div>
         )}
@@ -707,7 +707,7 @@ export function HotelChatbot() {
         <footer className="p-2.5 bg-[#f8f6f0] border-t border-slate-200 text-center flex items-center justify-between text-[11px] text-slate-500 px-4">
           <span>Hotel &amp; Resort Khargone</span>
           <a
-            href="https://wa.me/918878933778?text=Hello%20Nakshatra%20Hotel%2C%20I%20have%20a%20query."
+            href="https://wa.me/919425088369?text=Hello%20Nakshatra%20Hotel%20%26%20Resort%2C%20I%20would%20like%20to%20connect%20with%20the%20manager."
             target="_blank"
             rel="noopener noreferrer"
             className="text-emerald-700 font-semibold hover:underline"
