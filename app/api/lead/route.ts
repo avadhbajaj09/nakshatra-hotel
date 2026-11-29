@@ -2,7 +2,6 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getSupabaseAdmin } from "@/lib/supabase-admin";
 import { normalizePhone, buildDetailsLine, getEnquiryTypeLabel } from "@/lib/phone-utils";
-import { sendTemplate } from "@/lib/whatsapp";
 
 // Rate limiting: IP -> submissions timestamps
 const ipSubmissions = new Map<string, number[]>();
@@ -179,69 +178,9 @@ export async function POST(req: Request) {
       ipSubmissions.set(ip, timestamps);
     }
 
-    // Step 6: Notify Manager via WhatsApp
-    const managerPhone = process.env.MANAGER_WHATSAPP_NUMBER || "918878933778";
     const typeLabel = getEnquiryTypeLabel(type);
 
-    if (shouldNotifyManager) {
-      const managerResult = await sendTemplate({
-        to: managerPhone,
-        templateName: "new_enquiry_manager",
-        languageCode: "en_US",
-        bodyParams: [
-          sanitizedName,
-          phone_e164,
-          typeLabel,
-          details,
-        ],
-        buttonUrlParam: phone_digits,
-      });
-
-      if (managerResult.ok) {
-        await supabase
-          .from("leads")
-          .update({ manager_notified_at: new Date().toISOString() })
-          .eq("id", leadId);
-      } else {
-        console.error("[api/lead] Manager notification failed:", managerResult.error);
-        await supabase
-          .from("leads")
-          .update({ status: "notify_failed" })
-          .eq("id", leadId);
-
-        // Send Resend email fallback
-        await sendBackupEmail(
-          `[ACTION REQUIRED] WhatsApp Failed: New Enquiry from ${sanitizedName}`,
-          `<h2>New Website Enquiry (WhatsApp Failed)</h2>
-           <p><strong>Guest Name:</strong> ${sanitizedName}</p>
-           <p><strong>Phone:</strong> <a href="https://wa.me/${phone_digits}">${phone_e164}</a></p>
-           <p><strong>Enquiry Type:</strong> ${typeLabel}</p>
-           <p><strong>Details:</strong> ${details}</p>
-           <p><strong>Error:</strong> ${managerResult.error || "Delivery failure"}</p>`
-        );
-      }
-    }
-
-    // Step 7: Send Guest Acknowledgment (Template: enquiry_ack_client)
-    const firstName = sanitizedName.split(" ")[0] || "Guest";
-    const guestResult = await sendTemplate({
-      to: phone_e164,
-      templateName: "enquiry_ack_client",
-      languageCode: "en_US",
-      bodyParams: [
-        firstName,
-        typeLabel.toLowerCase(),
-      ],
-    });
-
-    if (guestResult.ok) {
-      await supabase
-        .from("leads")
-        .update({ guest_ack_sent_at: new Date().toISOString() })
-        .eq("id", leadId);
-    }
-
-    // Step 8: Always send an email backup copy to manager
+    // Step 6: Send email notification copy to manager
     await sendBackupEmail(
       `New Website Lead: ${sanitizedName} (${typeLabel})`,
       `<h2>New Website Enquiry Received</h2>
@@ -250,7 +189,7 @@ export async function POST(req: Request) {
        <p><strong>Type:</strong> ${typeLabel}</p>
        <p><strong>Details:</strong> ${details}</p>
        <p><strong>Marketing Consent:</strong> ${marketingOptIn ? "Yes" : "No"}</p>
-       <p><a href="https://www.nakshatrahotel.in/admin/leads">View in Hotel Admin Panel</a></p>`
+       <p><a href="https://www.nakshatrahotel.in/admin">View in Hotel Admin Panel</a></p>`
     );
 
     return NextResponse.json({

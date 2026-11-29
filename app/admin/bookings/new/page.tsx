@@ -33,12 +33,10 @@ function NewBookingForm() {
   const [guests, setGuests] = useState(2);
   const [total, setTotal] = useState(2500);
   const [requests, setRequests] = useState("");
-  const [sendConfirmation, setSendConfirmation] = useState(true);
-  const [marketingOptIn, setMarketingOptIn] = useState(true);
 
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
-  const [successInfo, setSuccessInfo] = useState<{ reference: string; whatsappSent: boolean } | null>(null);
+  const [successInfo, setSuccessInfo] = useState<{ reference: string } | null>(null);
 
   useEffect(() => {
     const lId = searchParams.get("lead_id");
@@ -84,8 +82,6 @@ function NewBookingForm() {
           guests,
           total,
           requests,
-          sendConfirmation,
-          marketing_opt_in: marketingOptIn,
         }),
       });
 
@@ -96,7 +92,6 @@ function NewBookingForm() {
 
       setSuccessInfo({
         reference: data.reference,
-        whatsappSent: data.whatsappSent,
       });
 
       setTimeout(() => {
@@ -140,9 +135,7 @@ function NewBookingForm() {
           <div className="text-xs">
             <b>Booking successfully confirmed! Reference: {successInfo.reference}</b>
             <p className="text-emerald-700 mt-0.5">
-              {successInfo.whatsappSent
-                ? "Instant WhatsApp confirmation message dispatched to guest."
-                : "Booking created in system."}
+              Booking successfully saved in system.
             </p>
           </div>
         </div>
@@ -320,31 +313,6 @@ function NewBookingForm() {
               </div>
             </div>
           </div>
-        </div>
-
-        {/* Section 4: WhatsApp Confirmation & Opt-in checkboxes */}
-        <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-2.5">
-          <label className="flex items-center gap-2.5 text-xs text-slate-700 cursor-pointer">
-            <input
-              type="checkbox"
-              checked={sendConfirmation}
-              onChange={(e) => setSendConfirmation(e.target.checked)}
-              className="rounded text-[#092218] focus:ring-[#c9a961]"
-            />
-            <span className="font-semibold text-emerald-900">
-              Send instant WhatsApp confirmation message to guest now
-            </span>
-          </label>
-
-          <label className="flex items-center gap-2.5 text-xs text-slate-600 cursor-pointer">
-            <input
-              type="checkbox"
-              checked={marketingOptIn}
-              onChange={(e) => setMarketingOptIn(e.target.checked)}
-              className="rounded text-[#092218] focus:ring-[#c9a961]"
-            />
-            <span>Enable pre-arrival guide and automated stay messages for this guest</span>
-          </label>
         </div>
 
         {/* Submit Button */}

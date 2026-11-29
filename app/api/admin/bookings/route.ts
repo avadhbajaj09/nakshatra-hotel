@@ -2,7 +2,6 @@ import { NextResponse } from "next/server";
 import { getSupabaseAdmin } from "@/lib/supabase-admin";
 import { createClient } from "@/lib/supabase/server";
 import { normalizePhone } from "@/lib/phone-utils";
-import { sendTemplate } from "@/lib/whatsapp";
 
 export async function GET(req: Request) {
   try {
@@ -119,50 +118,9 @@ export async function POST(req: Request) {
         .eq("id", body.lead_id);
     }
 
-    // Send WhatsApp confirmation to guest if requested (default true)
-    let whatsappSent = false;
-    if (body.sendConfirmation !== false) {
-      const templateRes = await sendTemplate({
-        to: phone_e164,
-        templateName: "booking_confirmation_guest",
-        languageCode: "en_US",
-        bodyParams: [
-          bookingPayload.guest_name,
-          bookingPayload.room_name,
-          bookingPayload.check_in_date,
-          `Reference: ${reference} (${bookingPayload.guests} guests)`,
-        ],
-      });
-
-      if (templateRes.ok) {
-        whatsappSent = true;
-        await supabase
-          .from("bookings")
-          .update({ confirmation_sent_at: new Date().toISOString() })
-          .eq("id", newBooking.id);
-
-        await supabase.from("message_log").insert({
-          booking_id: newBooking.id,
-          recipient_phone: phone_e164,
-          template: "booking_confirmation_guest",
-          status: "sent",
-        });
-      } else {
-        console.error("[api/admin/bookings] WhatsApp confirmation failed:", templateRes.error);
-        await supabase.from("message_log").insert({
-          booking_id: newBooking.id,
-          recipient_phone: phone_e164,
-          template: "booking_confirmation_guest",
-          status: "failed",
-          error: templateRes.error,
-        });
-      }
-    }
-
     return NextResponse.json({
       ok: true,
       booking: newBooking,
-      whatsappSent,
       reference,
     });
   } catch (err: unknown) {
@@ -189,48 +147,9 @@ export async function PATCH(req: Request) {
 
     const supabase = getSupabaseAdmin();
 
-    // Action 1: Resend WhatsApp Confirmation
+    // Action 1: Resend confirmation (Direct WhatsApp)
     if (body.action === "resend-confirmation") {
-      const { data: b } = await supabase
-        .from("bookings")
-        .select("*")
-        .eq("id", body.id)
-        .single();
-
-      if (!b) {
-        return NextResponse.json({ error: "Booking not found" }, { status: 404 });
-      }
-
-      const phone = b.phone_e164 || b.phone_digits;
-      const templateRes = await sendTemplate({
-        to: phone,
-        templateName: "booking_confirmation_guest",
-        languageCode: "en_US",
-        bodyParams: [
-          b.guest_name,
-          b.room_name || "Stay",
-          b.check_in_date,
-          `Reference: ${b.reference || "NAK-STAY"}`,
-        ],
-      });
-
-      if (templateRes.ok) {
-        await supabase
-          .from("bookings")
-          .update({ confirmation_sent_at: new Date().toISOString() })
-          .eq("id", b.id);
-
-        await supabase.from("message_log").insert({
-          booking_id: b.id,
-          recipient_phone: phone,
-          template: "booking_confirmation_guest (resend)",
-          status: "sent",
-        });
-
-        return NextResponse.json({ ok: true, message: "Confirmation sent to guest on WhatsApp." });
-      } else {
-        return NextResponse.json({ error: templateRes.error || "Failed to send WhatsApp message" }, { status: 500 });
-      }
+      return NextResponse.json({ ok: true, message: "Booking confirmed. Direct WhatsApp contact available." });
     }
 
     // Action 2: Update status
